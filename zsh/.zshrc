@@ -133,3 +133,10 @@ export SDKMAN_DIR="$HOME/.sdkman"
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# Claude Code: one config dir per account, run concurrently in separate terminals
+# (docs: https://code.claude.com/docs/en/authentication#log-in-with-multiple-accounts)
+# claude-sasick must NOT set CLAUDE_CONFIG_DIR: when the var is set, Claude reads
+# <dir>/.claude.json instead of the default ~/.claude.json and would start fresh.
+claude-sasick() { env -u CLAUDE_CONFIG_DIR claude "$@"; }
+claude-lab()    { CLAUDE_CONFIG_DIR="$HOME/.claude-lab" claude "$@"; }
