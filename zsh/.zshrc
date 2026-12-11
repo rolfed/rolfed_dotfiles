@@ -1,4 +1,3 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
 
@@ -41,8 +40,8 @@ export ZSH="$HOME/.oh-my-zsh"
 # Uncomment the following line to disable colors in ls.
 # DISABLE_LS_COLORS="true"
 
-# Uncomment the following line to disable auto-setting terminal title.
-# DISABLE_AUTO_TITLE="true"
+# Disable auto-setting terminal title so tmux rename-window works
+DISABLE_AUTO_TITLE="true"
 
 # Uncomment the following line to enable command auto-correction.
 # ENABLE_CORRECTION="true"
@@ -140,3 +139,13 @@ export NVM_DIR="$HOME/.nvm"
 # <dir>/.claude.json instead of the default ~/.claude.json and would start fresh.
 claude-sasick() { env -u CLAUDE_CONFIG_DIR claude "$@"; }
 claude-lab()    { CLAUDE_CONFIG_DIR="$HOME/.claude-lab" claude "$@"; }
+
+# pnpm
+export PNPM_HOME="/Users/dannielrolfe/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+export PATH="/opt/homebrew/opt/libpq/bin:$PATH"

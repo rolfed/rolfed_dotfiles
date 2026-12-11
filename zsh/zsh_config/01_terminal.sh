@@ -43,6 +43,13 @@ mans () {
 #   ------------------------------------------------------------
 showa () { /usr/bin/grep --color=always -i -a1 $@ ~/Library/init/bash/aliases.bash | grep -v '^\s*$' | less -FSRXc ; }
 
+#   Tmux auto-rename window to git project name
+#   ------------------------------------------------------------
+_tmux_rename_window_to_project() {
+  [[ -n "$TMUX" ]] && [[ -d .git ]] && tmux rename-window "${PWD##*/}"
+}
+precmd_functions+=(_tmux_rename_window_to_project)
+
 #   Vim terminal binding
 #   ------------------------------------------------------------
 set -o vi
