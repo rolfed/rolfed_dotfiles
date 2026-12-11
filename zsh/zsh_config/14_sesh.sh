@@ -10,10 +10,10 @@ function sesh-sessions() {
   }
 }
 
-# Register the function with Zsh Line Editor (ZLE)
-zle -N sesh-sessions
-
-# Bind Ctrl+F to the sesh-sessions function in all relevant keymaps
-bindkey -M emacs '^F' sesh-sessions
-bindkey -M vicmd '^F' sesh-sessions
-bindkey -M viins '^F' sesh-sessions
+# Register the widget and bind Ctrl+F only when sesh is installed
+if command -v sesh >/dev/null 2>&1; then
+  zle -N sesh-sessions
+  bindkey -M emacs '^F' sesh-sessions
+  bindkey -M vicmd '^F' sesh-sessions
+  bindkey -M viins '^F' sesh-sessions
+fi

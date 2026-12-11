@@ -130,3 +130,6 @@ esac
 # pnpm end
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+
+# zoxide must be initialised after everything else that touches the prompt
+eval "$(zoxide init zsh)"
