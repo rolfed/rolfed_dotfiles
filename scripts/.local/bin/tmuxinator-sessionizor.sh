@@ -1,4 +1,3 @@
-# ~/.local/bin
 #!/usr/bin/env bash
 
 if [[ $# -eq 1 ]]; then
@@ -14,10 +13,7 @@ fi
 selected_name=$(basename "$selected" | tr . _)
 tmux_config_file="$selected/.tmuxinator.yml"
 if [[ -f "$tmux_config_file" ]]; then
-  cd $selected
-  tmuxinator local
-  cd -
+  (cd "$selected" && tmuxinator local)
 else
-  tmuxinator start project -n $selected_name workspace=$selected
+  tmuxinator start project -n "$selected_name" workspace="$selected"
 fi
-
