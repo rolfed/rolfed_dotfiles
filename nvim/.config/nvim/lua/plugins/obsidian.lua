@@ -10,13 +10,13 @@ return {
     },
     opts = {
         workspaces = {
-            {
-                name = "Work",
-                path = "~/Documents/Obsidian/Work",
-            },
+            -- {
+            --     name = "Work",
+            --     path = "~/repos/vault/work",
+            -- },
             {
                 name = "Personal",
-                path = "~/Documents/Obsidian/Personal",
+                path = "~/repos/vault/personal",
             },
         },
 
