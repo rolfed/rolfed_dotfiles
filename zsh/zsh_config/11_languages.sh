@@ -2,10 +2,8 @@
 # LANG CONFIG
 # --------------------
 
-# Python3
-export PYENV_ROOT="$HOME/.pyenv"
+# Node via n
 export N_PREFIX="$HOME/n"
-export PATH="$PYENV_ROOT/bin:$PATH"
 export PATH="$N_PREFIX/bin:$PATH"
 
 # GoLang

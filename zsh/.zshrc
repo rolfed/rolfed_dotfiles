@@ -104,11 +104,6 @@ alias ohmyzsh="nvim ~/.oh-my-zsh"
 # Starship
 eval "$(starship init zsh)"
 
-# Pyenv
-if command -v pyenv 1>/dev/null 2>&1; then
-  eval "$(pyenv init -)"
-fi
-
 # Load my Zsh setup
 MY_ZSH_SETUP=$HOME/.my_zsh_setup.sh
 [[ -f $MY_ZSH_SETUP ]] && source $MY_ZSH_SETUP || echo "$MY_ZSH_SETUP file does not exist"
@@ -116,16 +111,8 @@ MY_ZSH_SETUP=$HOME/.my_zsh_setup.sh
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 export PATH="/usr/local/sbin:$PATH"
 
-# bun completions
-[ -s "/Users/drolfe/.bun/_bun" ] && source "/Users/drolfe/.bun/_bun"
-
-#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
-
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# bun: globally installed binaries (bun itself comes from brew)
+export PATH="$HOME/.bun/bin:$PATH"
 
 # Claude Code: one config dir per account, run concurrently in separate terminals
 # (docs: https://code.claude.com/docs/en/authentication#log-in-with-multiple-accounts)
