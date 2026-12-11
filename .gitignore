@@ -1,3 +1,8 @@
 .luarc.json
 
-
+# Never commit key material; the ssh package holds config only
+ssh/.ssh/id_*
+ssh/.ssh/known_hosts*
+*.pem
+*.gpg
+*.asc
